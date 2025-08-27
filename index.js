@@ -13,6 +13,7 @@ app.use('/api/v1/users', userRouter);
 
 // post routes
 import postRouter from './src/routes/post.routes.js';
+import router from './src/routes/check.routes.js';
 
 app.use('/api/v1/posts', postRouter);
 
@@ -27,12 +28,14 @@ app.use('/api/v1/posts', postRouter);
 //   console.log(result2)
 //   res.status(200).send('Successfuly executed!');
 // });
-app.get("/", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Server is running successfully..."
-  })
-})
+// app.get("/", (req, res) => {
+//   res.status(200).json({
+//     success: true,
+//     message: "Server is running successfully..."
+//   })
+// })
+
+app.use("/", router)
 
 app.listen(3000, () => {
   console.log('listening on port *:3000');
